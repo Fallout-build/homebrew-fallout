@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       run_formula_tests:
-        description: "Also run the full formula install/test job (needs real artifacts)"
+        description: "Also run the full formula install/test job on a manual run"
         type: boolean
         default: false
 
@@ -32,11 +32,12 @@ jobs:
       - name: Tap syntax + audit
         run: brew test-bot --only-tap-syntax
 
-  # Full build/install/test of changed formulae. Off until the formulae point at
-  # real artifacts (see README "Status"). Run it manually via the Actions tab
-  # ("Run workflow" → tick "run_formula_tests") once a formula is installable.
+  # Full build/install/test of changed formulae. Runs on every pull request (a PR that
+  # changes no formula has nothing to install, so it passes at once). This is what checks
+  # the automated version bumps from the Fallout release workflow. Also runnable by hand
+  # via the Actions tab ("Run workflow" -> tick "run_formula_tests").
   test-formulae:
-    if: ${{ inputs.run_formula_tests }}
+    if: ${{ github.event_name == 'pull_request' || inputs.run_formula_tests }}
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
