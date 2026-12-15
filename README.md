@@ -15,7 +15,7 @@ brew install fallout
 
 | Formula | What it is | Status |
 | --- | --- | --- |
-| `fallout` | The `fallout` CLI — the build-automation tool (a .NET global tool; needs the `dotnet` runtime). | Scaffolded — not yet installable (see below). |
+| `fallout` | The `fallout` CLI — the build-automation tool (a .NET global tool; needs the `dotnet` runtime). | Installable. Bumped automatically on each GA release. |
 | `fallout-agent` | The CD deployment-agent daemon (RFC #113), installed as a `brew services` launchd daemon. | Planned — [#122](https://github.com/Fallout-build/Fallout/issues/122). |
 
 ## Platform support
@@ -24,9 +24,7 @@ brew install fallout
 
 ## Status
 
-The `fallout` formula is scaffolded but **not yet installable** — it has no token-free source to install from. `Fallout.GlobalTools` is public on GitHub Packages, but GitHub's NuGet registry requires authentication even for public packages (anonymous download returns `401`), so the formula can't point at it. nuget.org has nothing yet (publish lands at the first tagged release). The formula's `version`/`url`/`sha256` are placeholders until an anonymously-downloadable preview artifact exists; CI validates Ruby syntax + `brew audit` only.
-
-Getting to an installable preview is tracked in [Fallout#482](https://github.com/Fallout-build/Fallout/issues/482); formula bumping on each stable tag in [Fallout#133](https://github.com/Fallout-build/Fallout/issues/133).
+The `fallout` formula installs the GA `Fallout.GlobalTool` nupkg from nuget.org. The Fallout release workflow opens a PR here on every GA tag to bump `url` and `sha256` ([Fallout#496](https://github.com/Fallout-build/Fallout/issues/496)). CI runs `brew audit` and installs and tests every changed formula on macOS.
 
 ## License
 
